@@ -609,7 +609,7 @@ def show_graph_explorer():
         "Graph View",
         [
             "IP → Transaction → Wallet",
-            "Risk Focused",
+            "Risk Cluster",
             "Wallet → Wallet",
         ],
         key="graph_view",
@@ -625,7 +625,7 @@ def show_graph_explorer():
         else:
             st.warning("IP → Transaction → Wallet graph not found.")
 
-    elif graph_choice == "Risk Focused":
+    elif graph_choice == "Risk Cluster":
         if RISK_GRAPH_HTML_FILE.exists():
             html = RISK_GRAPH_HTML_FILE.read_text(encoding="utf-8")
             st.components.v1.html(html, height=720)
@@ -691,9 +691,6 @@ def show_graph_explorer():
 
             wallet_html = render_wallet_graph(wallet_graph, selected)
             st.components.v1.html(wallet_html, height=720)
-
-
-show_graph_explorer()
 
 
 # ============================================================
@@ -1117,6 +1114,13 @@ else:
 
         else:
             st.warning("Entity graph not found. Run entity_graph_modified.py first.")
+
+
+# ============================================================
+# GRAPH EXPLORER
+# ============================================================
+
+show_graph_explorer()
 
 
 # ============================================================
